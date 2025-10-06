@@ -1,0 +1,515 @@
+:root {
+  --primary-green: #a7f3d0;
+  --secondary-green: #d1fae5;
+  --dark-green: #065f46;
+  --text-primary: #1f2937;
+  --text-secondary: #4b5563;
+  --background-start: #f0fdf4;
+  --background-end: #e0f2fe;
+  --border-color: #d1d5db;
+  --card-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --input-focus-ring: 0 0 0 2px rgba(52, 211, 153, 0.5);
+  --danger-red: #ef4444;
+  --danger-red-hover: #dc2626;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--text-primary);
+  background: linear-gradient(135deg, var(--background-start), var(--background-end));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 2rem;
+  font-size: 16px;
+}
+
+#root {
+  width: 100%;
+  max-width: 1600px;
+}
+
+/* Login Screen Styles */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.login-form {
+  background-color: #ffffff;
+  padding: 2.5rem 3rem;
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--border-color);
+  width: 100%;
+  max-width: 450px;
+  text-align: center;
+}
+
+.login-icon {
+    width: 60px;
+    height: 60px;
+    color: var(--dark-green);
+    margin-bottom: 1rem;
+}
+
+.login-form h2 {
+    color: var(--dark-green);
+    margin-bottom: 2rem;
+    font-size: 1.5rem;
+}
+
+.login-form .form-group {
+    text-align: left;
+    margin-bottom: 1.25rem;
+}
+
+.login-form .submit-btn {
+    margin-top: 1rem;
+}
+
+.error-message {
+    color: var(--danger-red);
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+
+.app-container {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+.app-header {
+  background: linear-gradient(to right, var(--primary-green), var(--secondary-green));
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.app-header h1 {
+  color: var(--dark-green);
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.datetime-display {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--dark-green);
+}
+
+.app-content {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.view-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: -0.5rem; /* Adjust spacing with filter card */
+}
+
+.view-header h2 {
+    color: var(--dark-green);
+    font-size: 1.5rem;
+}
+
+.view-header-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.export-btn {
+  background-color: #f9fafb;
+  color: var(--dark-green);
+  border: 1px solid var(--dark-green);
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.export-btn:hover {
+  background-color: #f0fdf4;
+  transform: translateY(-2px);
+}
+
+.form-card, .filter-card {
+  background-color: var(--background-start);
+  padding: 1.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+.form-card h2, .filter-card h2 {
+    margin-bottom: 1.5rem;
+    color: var(--dark-green);
+    font-size: 1.25rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.25rem;
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.25rem;
+  align-items: end;
+}
+
+.filter-grid .form-actions {
+  margin-top: 0;
+  padding-bottom: 0; /* Align with input fields */
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--dark-green);
+  box-shadow: var(--input-focus-ring);
+}
+
+.readonly-input {
+  background-color: #f3f4f6;
+  color: #6b7280;
+  cursor: not-allowed;
+}
+
+.form-group textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+  gap: 1rem;
+}
+
+.submit-btn {
+  background-color: var(--dark-green);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.submit-btn:hover {
+  background-color: #047857;
+  transform: translateY(-2px);
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    margin-top: 0; /* Removed margin-top to keep it close to filters */
+}
+
+.inventory-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.inventory-table th,
+.inventory-table td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+  white-space: nowrap;
+}
+
+.inventory-table th {
+  background-color: #f9fafb;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.inventory-table tr:last-child td {
+    border-bottom: none;
+}
+
+.inventory-table tr:nth-child(even) {
+  background-color: #f9fafb;
+}
+
+.inventory-table tr:hover {
+    background-color: var(--secondary-green);
+}
+
+.action-cell {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.edit-btn, .delete-btn, .transaction-btn, .history-btn {
+  border: none;
+  padding: 0.5rem 0.75rem;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s, transform 0.2s;
+  color: white;
+}
+
+.edit-btn {
+  background-color: #3b82f6;
+}
+
+.edit-btn:hover {
+  background-color: #2563eb;
+  transform: translateY(-1px);
+}
+
+.delete-btn {
+  background-color: var(--danger-red);
+}
+
+.delete-btn:hover {
+  background-color: var(--danger-red-hover);
+  transform: translateY(-1px);
+}
+
+.transaction-btn {
+    background-color: #10b981;
+}
+
+.transaction-btn:hover {
+    background-color: #059669;
+    transform: translateY(-1px);
+}
+
+.history-btn {
+    background-color: #64748b;
+}
+
+.history-btn:hover {
+    background-color: #475569;
+    transform: translateY(-1px);
+}
+
+
+/* Modal Styles */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  width: 90%;
+  max-width: 1200px; /* Wider modal for all fields */
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header {
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header h2 {
+  color: var(--dark-green);
+  font-size: 1.5rem;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.75rem;
+  cursor: pointer;
+  color: var(--text-secondary);
+}
+
+.modal-body {
+  padding: 1.5rem;
+  overflow-y: auto;
+}
+
+.modal-footer {
+  padding: 1.5rem;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.cancel-btn {
+  background-color: #e5e7eb;
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.cancel-btn:hover {
+  background-color: #d1d5db;
+}
+
+/* Confirmation Modal Specifics */
+.modal-confirm-delete {
+  max-width: 450px;
+  width: auto;
+}
+
+.modal-confirm-delete p {
+  text-align: center;
+  font-size: 1.1rem;
+  padding: 2.5rem 2rem;
+  color: var(--text-secondary);
+}
+
+
+.modal-confirm-delete .modal-footer {
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.delete-confirm-btn {
+  background-color: var(--danger-red);
+}
+
+.delete-confirm-btn:hover {
+  background-color: var(--danger-red-hover);
+}
+
+/* Transaction Modal */
+.modal-transaction {
+    max-width: 500px;
+}
+
+.transaction-type-group {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.transaction-type-group label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+/* History Modal */
+.modal-history {
+    max-width: 800px;
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.history-table th, .history-table td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.history-table th {
+    background-color: #f9fafb;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+.history-table tr:last-child td {
+    border-bottom: none;
+}
+
+.transaction-type-entrada {
+    color: #10b981;
+    font-weight: 600;
+}
+
+.transaction-type-saida {
+    color: var(--danger-red);
+    font-weight: 600;
+}
+
+
+/* For smaller screens */
+@media (max-width: 768px) {
+  body {
+    padding: 1rem;
+  }
+  .app-content {
+    padding: 1rem;
+  }
+}
